@@ -1,10 +1,9 @@
-import os
 import requests
 from config.config import *
 
 
-def test_get_favorite_by_id():
-    headers = {"Authorization": (f"Bearer token={os.environ['AIRPORTGAP_TOKEN']}")}
+def test_get_favorite_by_id(token):
+    headers = {"Authorization": f"Bearer token={token}"}
 
     payload = {"airport_id": "KIX", "note": "QA GET favorite test"}
 
@@ -42,8 +41,8 @@ def test_get_favorite_by_id():
         assert cleanup.status_code in (204, 404)
 
 
-def test_get_favorite_invalid_id():
-    headers = {"Authorization": (f"Bearer token={os.environ['AIRPORTGAP_TOKEN']}")}
+def test_get_favorite_invalid_id(token):
+    headers = {"Authorization": f"Bearer token={token}"}
 
     favorite_id = 0
 

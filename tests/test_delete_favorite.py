@@ -1,10 +1,11 @@
 import os
+import token
 import requests
 from config.config import *
 
 
-def test_delete_favorite_valid_id():
-    headers = {"Authorization": (f"Bearer token={os.environ['AIRPORTGAP_TOKEN']}")}
+def test_delete_favorite_valid_id(token):
+    headers = {"Authorization": f"Bearer token={token}"}
 
     payload = {"airport_id": "KIX", "note": "Favorite to delete"}
 
@@ -43,8 +44,8 @@ def test_delete_favorite_valid_id():
         assert cleanup.status_code in (204, 404)
 
 
-def test_delete_favorite_invalid_id():
-    headers = {"Authorization": (f"Bearer token={os.environ['AIRPORTGAP_TOKEN']}")}
+def test_delete_favorite_invalid_id(token):
+    headers = {"Authorization": f"Bearer token={token}"}
 
     favorite_id = 0
 

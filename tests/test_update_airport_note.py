@@ -1,10 +1,9 @@
-import os
 import requests
 from config.config import *
 
 
-def test_create_favorite_airport():
-    headers = {"Authorization": (f"Bearer token={os.environ['AIRPORTGAP_TOKEN']}")}
+def test_create_favorite_airport(token):
+    headers = {"Authorization": f"Bearer token={token}"}
     payload = {
         "note": "sudah di update nih",
     }
@@ -16,8 +15,8 @@ def test_create_favorite_airport():
     print(response.text)
 
 
-def test_update_airport_note_valid_id():
-    headers = {"Authorization": (f"Bearer token={os.environ['AIRPORTGAP_TOKEN']}")}
+def test_update_airport_note_valid_id(token):
+    headers = {"Authorization": f"Bearer token={token}"}
 
     create_payload = {"airport_id": "KIX", "note": "Original airport note"}
 

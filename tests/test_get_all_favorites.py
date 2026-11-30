@@ -1,10 +1,9 @@
-import os
 import requests
 from config.config import *
 
 
-def test_get_all_favorites():
-    headers = {"Authorization": (f"Bearer token={os.environ['AIRPORTGAP_TOKEN']}")}
+def test_get_all_favorites(token):
+    headers = {"Authorization": f"Bearer token={token}"}
 
     response = requests.get(f"{base_url}favorites", headers=headers, timeout=15)
 

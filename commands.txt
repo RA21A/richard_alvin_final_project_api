@@ -2,7 +2,13 @@ Generate Allure Report =
 allure generate allure-results -o allure-report --clean
 pytest --alluredir=allure-results
 
-Buka report =
+Buka report Allure Report =
 allure open allure-report
 
-Notes = Harus pakai npx sebelu allure
+Run command sebelum pytest =
+$env:AE_NAME = "Budiman"
+$env:AE_EMAIL = "budiman123@gmail.com"
+$env:AE_PASSWORD = "Budiman123!"
+$env:AIRPORTGAP_TOKEN = Read-Host "Masukkan API Token"
+
+Notes = Harus pakai npx sebelum allure
